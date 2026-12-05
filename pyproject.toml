@@ -1,0 +1,27 @@
+[project]
+name = "pep-rag"
+version = "0.1.0"
+description = "Local RAG over 747 Python PEPs with hybrid BM25 + dense retrieval, routing, cited answers, refusal tests, and reproducible evaluations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["numpy", "requests", "fastapi", "uvicorn"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+eval = []
+
+[project.scripts]
+pep-rag-ingest = "pep_rag.ingest:main"
+pep-rag-index = "pep_rag.index:main"
+pep-rag-evaluate = "pep_rag.evaluate:main"
+pep-rag-answer = "pep_rag.answer:main"
+pep-rag-report = "pep_rag.report:main"
+pep-rag-server = "app.server:app"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["pep_rag", "app", "evals"]
